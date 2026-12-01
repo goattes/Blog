@@ -1,21 +1,8 @@
 <?php
 session_start();
-$host = "192.168.100.88";
-$dbname = "tester_blog1";
-$username = "tester";
-$password = "tester";
+require_once('db.php');
 $prispevky = null;
 try {
-    $dsn = "mysql:host=$host;dbname=$dbname";
-
-    $pdo = new PDO($dsn, $username, $password);
-
-    //Nastavuje vyhazování vyjímek při chybě
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    //Výchozí formát dat bude asociativní pole
-    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-
-    // Příprava SQL dotazu s otazníky jako zástupnámi znaky
     $sql = "SELECT * FROM posts";
     $statement = $pdo->query($sql);
 
@@ -43,7 +30,7 @@ require_once("layout/navigation.php");
                 <div class="card-body">
                     <h5 class="card-title">'.$prispevek['title'].'</h5>
                     <p class="card-text">'.$prispevek["content"].'</p>
-                     <a href="edit.php?id='.$prispevek["id"].'" class="btn btn-warning">Editovat</a>
+                     <a href="edit_post.php?id='.$prispevek["id"].'" class="btn btn-warning">Editovat</a>
                      <a href="delete.php?id='.$prispevek["id"].'" class="btn btn-danger">Smazat</a>
                 </div>
             </div>

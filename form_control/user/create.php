@@ -22,17 +22,9 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     print_r($password);
     $hash = password_hash($password, PASSWORD_DEFAULT);
 
-    $host = "192.168.100.88";
-    $dbname = "tester_blog1";
-    $username_db = "tester";
-    $password_db = "tester";
+    require_once(__DIR__ . '/../../db.php');
 
     try {
-        $dsn = "mysql:host=$host;dbname=$dbname";
-        $pdo = new PDO($dsn, $username_db, $password_db);
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-        $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-
         $sql = "SELECT * FROM users WHERE username = ?";
         $statement = $pdo->prepare($sql);
 
@@ -46,12 +38,6 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
             echo "Jméno jde zaregistrovat";
 
             try {
-                $dsn = "mysql:host=$host;dbname=$dbname";
-                $pdo = new PDO($dsn, $username_db, $password_db);
-                //Nastavuje vyhazování vyjímek při chybě
-                $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-                //Výchozí formát dat bude asociativní pole
-                $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
                 // Příprava SQL dotazu s otazníky jako zástupnámi znaky
 
                 $sql = "INSERT INTO users (username, hash_password) VALUES (?, ?)";

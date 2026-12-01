@@ -4,7 +4,7 @@
 </head>
 <body>
 <h1>Přidat příspěvek</h1>
-<form method="POST" action="form_control/create.php">
+<form method="POST" action="form_control/post/create.php">
     <input type="text" name="title">
     <br>
     <textarea name="content" required></textarea>

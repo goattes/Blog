@@ -4,10 +4,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     $content = $_POST["content"];
     $minTitleLength = 5;
 
-    $host = "192.168.100.88";
-    $dbname = "tester_blog1";
-    $username = "tester";
-    $password = "tester";
+    require_once(__DIR__ . '/../../db.php');
 
 
     if(empty($title)) {
@@ -25,13 +22,6 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
 
     try {
-        $dsn = "mysql:host=$host;dbname=$dbname";
-        $pdo = new PDO($dsn, $username, $password);
-        //Nastavuje vyhazování vyjímek při chybě
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-        //Výchozí formát dat bude asociativní pole
-        $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-        // Příprava SQL dotazu s otazníky jako zástupnámi znaky
 
         $sql = "UPDATE posts SET title = ?, content = ? WHERE id = ?";
         $statement = $pdo->prepare($sql);

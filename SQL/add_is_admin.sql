@@ -1,0 +1,1 @@
+ALTER TABLE `tester_blog1`.`users` ADD `is_admin` TINYINT(1) NOT NULL DEFAULT 0 AFTER `hash_password`;
